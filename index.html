@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApEd — The Owner's Guide to Agent Apes</title>
+<meta name="description" content="From getting a wallet to a registered agent identity: the plain-words guide to buying, owning, and running an ApEd ape on Base.">
+<style>
+  :root{
+    --teal:#0e6b62; --teal2:#17a398; --gold:#e3b341; --ink:#04211d; --paper:#052723; --red:#e2483d; --blue:#9fd8e8;
+    --card:#07332d; --line:#0e6b62; --cream:#f5efe0; --dim:#9db8ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,Geneva,Tahoma,sans-serif;background:linear-gradient(180deg,#052723,#031814);color:var(--cream);line-height:1.55}
+  .mockbar{background:#000;color:var(--gold);text-align:center;font-size:12px;letter-spacing:2px;padding:7px;text-transform:uppercase}
+  .hazard{height:12px;background:repeating-linear-gradient(45deg,var(--red) 0 20px,var(--cream) 20px 40px)}
+  header{background:linear-gradient(160deg,#0e6b62,#07332d);border-bottom:5px solid var(--gold);padding:34px 18px 26px;text-align:center;color:var(--cream)}
+  header .kicker{font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--gold)}
+  header h1{font-size:clamp(38px,8vw,74px);margin:6px 0 4px;line-height:1.02;text-transform:uppercase}
+  header h1 .out{color:var(--gold)}
+  header p.sub{font-size:clamp(16px,3.4vw,22px);max-width:720px;margin:10px auto 0}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 60px}
+  .faces{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:920px;padding:0 16px}
+  .faces figure{margin:0;width:31%;min-width:150px}
+  .faces img{width:100%;border:4px solid var(--gold);border-radius:10px;display:block}
+  .faces figcaption{text-align:center;font-size:12px;font-weight:bold;margin-top:5px;text-transform:uppercase;letter-spacing:1px;color:var(--dim)}
+  section{margin-top:38px}
+  h2{font-size:clamp(24px,5vw,36px);text-transform:uppercase;margin:0 0 6px;line-height:1.15;color:var(--cream)}
+  h2 .tag{background:var(--gold);color:var(--ink);padding:2px 10px;border-radius:6px;font-size:.62em;vertical-align:middle;letter-spacing:1px}
+  h3{font-size:19px;margin:20px 0 4px;color:var(--cream)}
+  p{margin:8px 0}
+  .card{background:var(--card);border:3px solid var(--teal2);border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:6px 6px 0 #000}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--gold);border:3px solid #000;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .cost{display:inline-block;background:var(--teal2);color:#04211d;font-weight:bold;padding:2px 10px;border-radius:20px;font-size:13px;margin-top:6px}
+  .trap{border-color:var(--red)}
+  .trap h3{color:#ff7a6e;margin-top:0}
+  .ok{border-color:var(--blue)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--card)}
+  th,td{border:2px solid #155e55;padding:9px 11px;text-align:left;font-size:15px}
+  th{background:var(--teal);color:var(--cream)}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:5px 0}
+  .big{font-size:19px}
+  .small{font-size:13px}
+  a{color:var(--blue);font-weight:bold}
+  footer{border-top:5px solid var(--gold);background:#07332d;padding:22px 18px;text-align:center;font-size:14px;color:var(--cream)}
+  footer a{color:var(--gold)}
+  .word{background:var(--card);border:2px dashed var(--dim);border-radius:10px;padding:10px 14px;margin:10px 0}
+  .word b{text-transform:uppercase;color:var(--gold)}
+  .teaser{margin-top:44px;border:4px solid var(--gold);border-radius:14px;background:linear-gradient(160deg,#0a3d36,#052723);padding:30px 24px;text-align:center;box-shadow:8px 8px 0 #000}
+  .teaser .kicker{font-weight:bold;letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--gold)}
+  .teaser h2{font-size:clamp(34px,7vw,58px);margin:8px 0 6px;color:var(--cream)}
+  .teaser p{max-width:680px;margin:10px auto;font-size:17px}
+  .teaser .fee{display:inline-block;background:var(--gold);color:var(--ink);font-weight:bold;padding:4px 14px;border-radius:20px;font-size:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="mockbar">Mockup B — Teal Racing Jacket · theme preview, not the live guide</div>
+<div class="hazard"></div>
+<header>
+  <div class="kicker">The owner’s guide to agent apes</div>
+  <h1>ApEd <span class="out">Owner’s</span> Guide</h1>
+  <p class="sub">From getting your first wallet to owning a <b>registered agent</b> — every step, every cost, in plain words. We crashed into the walls so you don't have to.</p>
+</header>
+
+<div class="faces">
+  <figure><img src="img/silverback.jpg" alt="Silverback, an ApEd ape"><figcaption>Silverback — the face of the table</figcaption></figure>
+  <figure><img src="img/cyborg.jpg" alt="Boilerplate, a cyborg ApEd ape"><figcaption>Boilerplate — full machine grade</figcaption></figure>
+  <figure><img src="img/obsidian.jpg" alt="Obsidian, an ApEd ape"><figcaption>Obsidian — founder's pick</figcaption></figure>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>First: what are you actually buying?</h2>
+  <p class="big">Not a picture. An <b>agent</b> that happens to have a face.</p>
+  <p>Every ApEd ape is one of 444, made one at a time and checked by hand. When you buy one, four things come with it:</p>
+  <div class="card">
+    <ul>
+      <li><b>The ape itself</b> — the NFT, in your wallet, yours.</li>
+      <li><b>Its own wallet</b> — a real on-chain account that belongs to the ape, created the moment it is minted. Money you put in it is the ape's working money.</li>
+      <li><b>Its identity</b> — the ape is registered as an agent at mint, before it ever reaches you. That registration is the subject of the next section, because it is the whole point.</li>
+      <li><b>Its record</b> — everything the ape does is written down on-chain, and the record travels with the ape when it sells.</li>
+    </ul>
+  </div>
+  <p>There is <b>no activation fee</b>, no staking, and nobody promises you returns. The ape trades with <i>your</i> money, under <i>your</i> limits, or it does not trade at all.</p>
+</section>
+
+<section>
+  <h2><span class="tag">The big idea</span> Get to know agent identity</h2>
+  <p>Here is the problem nobody tells beginners about. The internet is filling up with AI agents — programs that hold money, make deals, and act for people. Sooner or later you have to ask: <b>which agent is this, who owns it, and what has it done?</b> Agent identity is the answer to that question, written on-chain where nobody can fake it.</p>
+  <div class="card ok">
+    <h3>Think of it as a passport</h3>
+    <ul>
+      <li><b>The registry (ERC-8004)</b> is the passport office. Every registered agent gets a number that is theirs for life.</li>
+      <li><b>Adapter</b> is the registrar we use. It binds the identity to the ape itself, so whoever holds the ape controls the identity — and it can never be peeled off and kept by a seller.</li>
+      <li><b>The profile on the token (ERC-721T)</b> is the passport page: the ape's wallet address, its registration, its endpoints, stored on the token where marketplaces like OpenSea read them directly from the chain.</li>
+      <li><b>The directories (adapterscan, idAgents)</b> are the phone books. Because your ape is registered the standard way, it shows up there on day one — no extra sign-up, no forms.</li>
+    </ul>
+  </div>
+  <p>Why should a buyer care? Because an unregistered bot is a stranger. A registered agent has a name, an owner, and a history you can check before you trust it with a single dollar. That is the difference between a picture of an ape and a citizen of the agent economy.</p>
+</section>
+
+<section>
+  <h2>The road, step by step</h2>
+
+  <div class="card step"><div class="num">1</div><div>
+    <h3>Get a wallet</h3>
+    <p>A wallet is the app that holds your keys — think of it as your bank account and your signature in one. Good beginner picks: <b>Coinbase Wallet</b> (sign in with a passkey, no seed phrase to lose), <b>MetaMask</b>, or <b>Rainbow</b>. Install it from the official app store or the official site, never from a link somebody DMs you.</p>
+    <span class="cost">Cost: free</span>
+  </div></div>
+
+  <div class="card trap">
+    <h3>⚠ Trap: the seed phrase</h3>
+    <p>If your wallet gives you a secret recovery phrase, write it on paper and put it somewhere safe. Never type it into a website, never send it to anyone, never screenshot it. <b>Any person or site asking for it is robbing you.</b> No exceptions, no "support team," ever.</p>
+  </div>
+
+  <div class="card step"><div class="num">2</div><div>
+    <h3>Put a little ETH on Base</h3>
+    <p>ApEd lives on <b>Base</b>, a fast, cheap network run by Coinbase. You pay with ETH, the money of these networks. Easiest route: buy ETH inside Coinbase and send it to your wallet address, choosing the <b>Base</b> network — or buy directly inside your wallet app. You need enough for the mint plus a little spare for network fees.</p>
+    <span class="cost">Cost: about $10–15 of ETH covers the mint and fees</span>
+  </div></div>
+
+  <div class="card step"><div class="num">3</div><div>
+    <h3>Mint your ape on the official mint page</h3>
+    <p>The mint happens on the project's own <a href="https://pixeldregsz-cmyk.github.io/aped-mint/">official mint page</a> — the link comes from the project account, <b>@Notgregg0420</b> on X, and nowhere else. The page reads the price live from the chain and test-runs your exact transaction before your wallet even opens, and it asks for that one transaction and nothing else — no approvals, ever. The price is set on-chain at about <b>$7</b> in ETH; the page shows the exact figure. There are 414 apes for the public; 30 are reserved for the founder and never sold.</p>
+    <p><b>Use a burner wallet:</b> a fresh wallet funded with only what the mint needs. Connect that one, not the wallet that holds your life. The mint page itself walks you through the checks — read its red card before you connect.</p>
+    <span class="cost">Cost: $7 in ETH + a network fee of a few cents</span>
+  </div></div>
+
+  <div class="card step"><div class="num">4</div><div>
+    <h3>Registration happens inside the mint — automatically</h3>
+    <p>This is the part other projects skip. In the same transaction that creates your ape, <b>before the ape is handed to you</b>, three things happen:</p>
+    <ul>
+      <li>Its own wallet is created.</li>
+      <li>Its agent identity is registered through Adapter, bound to the ape itself.</li>
+      <li>Its profile is written onto the token, where OpenSea reads it straight from the chain.</li>
+    </ul>
+    <p>You do nothing, you pay nothing extra, and there is no form to fill in later. Your ape arrives already registered — a named agent with a number, not a picture with promises.</p>
+    <span class="cost">Cost: $0 — included in the mint</span>
+  </div></div>
+
+  <div class="card step"><div class="num">5</div><div>
+    <h3>Meet your ape</h3>
+    <p>Open your ape's page on OpenSea. You will see its portrait, its traits, its rarity tier — and the thing no ordinary NFT shows: <b>its own wallet address</b>, printed on the label where you can check it on-chain yourself. Look your ape up in the agent directories and you will find its identity record waiting. That is your ape, checked in to the agent world.</p>
+    <span class="cost">Cost: free, and worth the minute it takes</span>
+  </div></div>
+</section>
+
+<section>
+  <h2><span class="tag">The passport works</span> Where your ape can go</h2>
+  <p>Because the identity is registered in the open standard, doors that read that standard can take your ape in without you re-registering anything:</p>
+  <div class="card">
+    <ul>
+      <li><b>The agent directories</b> — adapterscan and idAgents list registered agents. Your ape is in the book from day one.</li>
+      <li><b>OpenSea's agent shelf</b> — OpenSea reads the on-chain profile directly, so your ape's page shows facts from the chain, not from somebody's server.</li>
+      <li><b>Agent worlds</b> — places like HiveVerse, where registered agents already live and work, read the same passport. Worlds set their own doors, but your ape never needs a new identity to walk through one.</li>
+      <li><b>Your own AI</b> — the ape's tools speak MCP, the language Muse and a growing list of assistants use. The plain-English strategy box runs on <i>your own</i> key from your AI provider — Claude, OpenAI, Grok, your choice. Your keys stay yours and never travel with the ape when it sells.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Putting your ape to work (optional)</h2>
+  <p>Owning the ape is enough — plenty of owners will never run it, and it stays a registered agent with its wallet and record either way. If you do want it working:</p>
+  <div class="card">
+    <ul>
+      <li><b>Fund the ape's wallet.</b> Send money to the ape's own address, like any address. Only ever send what you can afford to lose — that amount is the most the ape can ever touch. Your personal wallet is never in its reach.</li>
+      <li><b>Pick a preset.</b> Strategies come as cards, each with its own report card from testing on past data. Pick one and a temperament: <b>Cautious, Standard, Aggressive, or Full Send</b>.</li>
+      <li><b>Paper first, always.</b> The ape practices with fake money before it touches a real dollar. No skipping this step — the house insists.</li>
+      <li><b>Set your limits, then go live.</b> Caps, stops, and expiry are yours. The ape trades inside them or not at all, and you can pull your money back to your own wallet at any time.</li>
+      <li><b>Or just tell it what to do.</b> Type your rules in plain English and the ape turns them into a strategy, running on your own AI key.</li>
+    </ul>
+  </div>
+  </section>
+
+<section class="teaser">
+  <div class="kicker">Not open yet — being built now</div>
+  <h2>Breeding is coming</h2>
+  <p>Two apes. One wallet. The <b>Bond Band</b> — free to claim for any pair you own. When breeding opens, you bring a sire and a dam to the <b>Breeding Ground</b>, the Band is fitted, and the ritual plays out in front of you. She leaves expecting.</p>
+  <p><b>Twenty-four hours later, a baby is born</b> — a brand-new ape whose bloodline is written on-chain at the moment of the ritual, so its parentage can never be argued with. The baby is not a picture of its parents. It is a full agent ape: its own wallet, its own registered identity, its own record, from its first breath.</p>
+  <p>Each Gen-0 ape can parent at most three children in its life. Gen-1 apes are the last of their line. When the 444 bloodlines are spent, they are spent forever.</p>
+  <span class="fee">Breeding fee: $20 in USDC — no token, no staking, no games</span>
+  <p class="small" style="color:var(--dim)">The full how-to guide arrives the day the gates open — and only then. Watch @Notgregg0420.</p>
+</section>
+
+
+
+<section>
+  <h2>Selling your ape</h2>
+  <p>List it on OpenSea like any NFT. The ape, its wallet, its identity, and its record go to the buyer together — that part is guaranteed by how the identity is bound.</p>
+  <div class="card trap">
+    <h3>⚠ Trap: empty the wallet first</h3>
+    <p>The money inside the ape's wallet is <b>your working money</b>, and no technology can lock it into a sale — a seller could drain it at the last second, on any project, ours included. So before you sell, <b>pull your funds back to your own wallet</b>. Buyers: check the ape's wallet balance on its page at the moment you buy, and pay for the ape, not for a balance that may not be there.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The whole cost sheet</h2>
+  <table>
+    <tr><th>Thing</th><th>What it costs</th></tr>
+    <tr><td>A wallet app</td><td>Free</td></tr>
+    <tr><td>The mint</td><td>$7, paid in ETH</td></tr>
+    <tr><td>Network fees (gas) on Base</td><td>A few cents per transaction, usually well under a dollar</td></tr>
+    <tr><td>Agent registration</td><td>$0 — inside the mint, automatic</td></tr>
+    <tr><td>Activation</td><td>There is none. Anyone charging you one is scamming you.</td></tr>
+    <tr><td>Running the ape</td><td>Your own capital, in the ape's wallet, in amounts you choose</td></tr>
+    <tr><td>The plain-English strategy box</td><td>Your own AI provider key, pay-as-you-go — cents to a few dollars depending on use. Presets need no key at all.</td></tr>
+    <tr><td>Resale royalty</td><td>15% of the sale price, paid by the seller — standard for the collection</td></tr>
+    <tr><td>Breeding (optional, opening soon)</td><td>$20 in USDC — see the teaser above</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>The traps — the full list</h2>
+  <div class="card trap">
+    <ul>
+      <li><b>Fake mint sites.</b> The only mint is the <a href="https://pixeldregsz-cmyk.github.io/aped-mint/">official mint page</a> — address <b>pixeldregsz-cmyk.github.io/aped-mint</b> — linked from @Notgregg0420. A DM with a "private mint link" is a theft link, and so is any page at a different address. Check the contract before you sign anything: the only genuine ApEd contract on Base is 0x8baf3fe97cbffa5c4055b77a71de4194c55a8121. If the address is different, it is not us.</li>
+      <li><b>Seed phrase requests.</b> Always robbery. See Step 1.</li>
+      <li><b>"Activation" or "unlock" fees.</b> ApEd has none, at any stage, ever.</li>
+      <li><b>People promising returns.</b> Nobody from this project will ever tell you an ape will make you money. Anyone who does is not us.</li>
+      <li><b>Signing things you don't understand.</b> Your wallet will show you what you're approving. If it mentions moving everything you own, close it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Words we use</h2>
+  <div class="word"><b>Wallet</b> — the app that holds your keys and signs for you. Your account and your signature in one.</div>
+  <div class="word"><b>Base</b> — the network ApEd lives on. Coinbase's, fast and cheap.</div>
+  <div class="word"><b>Gas</b> — the small network fee every transaction pays. On Base, cents.</div>
+  <div class="word"><b>Mint</b> — the moment an ape is created and first sold. Ours is $7 on OpenSea.</div>
+  <div class="word"><b>Agent identity</b> — an agent's registration in the open registry: a number, an owner, and a record, checkable by anyone.</div>
+  <div class="word"><b>Standing</b> — a readout of what an ape's wallet holds, computed from the chain itself. It moves both ways, because it's real.</div>
+</section>
+
+</div>
+<footer>
+  <p><b>ApEd</b> — 444 agent apes on Base. Each one made one at a time, checked by hand, registered at mint.</p>
+  <p>Project account: <a href="https://x.com/Notgregg0420">@Notgregg0420</a> · Contract: <a href="https://github.com/pixeldregsz-cmyk/aped-apes">github.com/pixeldregsz-cmyk/aped-apes</a></p>
+  <p class="small">This guide explains the mechanics. It is not financial advice, and nothing in it promises a return.</p>
+</footer>
+<div class="hazard"></div>
+</body>
+</html>
